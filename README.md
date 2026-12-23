@@ -2,7 +2,7 @@
 
 Tell visitors they are chatting with an AI, in one small line that matches your site.
 
-- **Tiny.** One line, 28 pixels high
+- **Tiny.** One line, 28 pixels high, or 24 in the small size
 - **Fits in.** Light, dark or your brand colour, always readable
 - **35 languages.** Follows your page's language
 - **Private.** No cookies, no dependencies, nothing loaded from our servers
@@ -13,11 +13,22 @@ Since 2 August 2026, the EU AI Act says people must be told when they are chatti
 
 ## Add it
 
+**Easiest: copy and paste.** Put these two lines where your chat is. Nothing to install.
+
+```html
+<script type="module" src="https://cdn.jsdelivr.net/gh/sentinel-governance/ai-notice@v1.0.0/tag.js"></script>
+<oversia-ai-notice></oversia-ai-notice>
+```
+
+Chat made by someone else, so you can't get inside it? Write `<oversia-ai-notice floating></oversia-ai-notice>` and it floats in the corner.
+
+These lines load the notice from jsDelivr, a free public file host. To serve it from your own site instead, install it:
+
 ```sh
 npm install github:sentinel-governance/ai-notice
 ```
 
-**Any website**
+**JavaScript**
 
 ```js
 import { showAiNotice } from "oversia-ai-notice";
@@ -47,8 +58,6 @@ import "oversia-ai-notice/tag";
 ```
 
 Options become attributes, such as `color="#c2410c"`, `voice` or `remind-every="60"`. Add `ask-person` to show the "Talk to a person" button, which fires an `ask-person` event. Vue needs `isCustomElement: (tag) => tag === "oversia-ai-notice"`, and Angular needs `CUSTOM_ELEMENTS_SCHEMA`.
-
-**No build step?** Paste one line instead: [oversia.ai/ai-notice](https://oversia.ai/ai-notice)
 
 ## Works by itself
 
@@ -91,6 +100,8 @@ showAiNotice({ target: "#my-chat", onAskPerson: () => callMyTeam() });
 | `lang` | the page's language | Forces one language, such as `"de"` |
 | `look` | `"auto"` | Matches a light or dark page by itself. Or force `"light"` or `"dark"` |
 | `color` | none | Your brand colour, such as `"#c2410c"`. The words turn black or white, whichever is easier to read |
+| `size` | `"normal"` | Or `"small"` or `"large"`. There is nothing smaller than small, so it stays easy to read |
+| `font` | a clean system font | `"page"` uses your website's own font. Or name one that your page already has, such as `"Georgia"`. Pick one that is easy to read |
 | `position` | `"bottom-left"` | Or `"bottom-right"` |
 | `bottom` | `16` | Pixels from the bottom, to sit above a chat button |
 | `target` | none | An element or selector to put the notice inside. In React, use `inline` |
@@ -101,7 +112,7 @@ showAiNotice({ target: "#my-chat", onAskPerson: () => callMyTeam() });
 | `remindEvery` | `120` | Minutes between reminders. `0` turns them off |
 | `review` | `false` | Adds "A person can review any decision." Only use it if that is true |
 
-The notice is one small line, kept large and clear enough to read. The whole line links to Oversia, which is how we can offer it for free. Please keep it. The link opens in a new tab, tells search engines it is a credit, and does not tell us which page the visitor came from.
+The notice is one small line, kept clear enough to read in every size. The whole line links to Oversia, which is how we can offer it for free. Please keep it. The link opens in a new tab, tells search engines it is a credit, and does not tell us which page the visitor came from.
 
 `showAiNotice()` returns `setPerson()`, `remind()`, `speak()` and `remove()`.
 

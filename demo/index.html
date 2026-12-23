@@ -92,6 +92,18 @@ pre{margin-block:0;background:var(--code);border-radius:16px;padding:18px;font:1
 <label><input type="radio" name="look" value="dark"> Dark</label>
 <label><input type="radio" name="look" value="color"> My colour <input type="color" id="color" value="#d6336c" aria-label="Your colour"></label>
 </fieldset>
+<label class="field">Font <select id="font">
+<option value="">Standard</option>
+<option value="page">Same as your website</option>
+<option value="Georgia, serif">Classic</option>
+<option value="Verdana, sans-serif">Wide</option>
+<option value="Courier New, monospace">Typewriter</option>
+</select></label>
+<fieldset><legend>Size</legend>
+<label><input type="radio" name="size" value="small"> Small</label>
+<label><input type="radio" name="size" value="normal" checked> Normal</label>
+<label><input type="radio" name="size" value="large"> Large</label>
+</fieldset>
 <fieldset><legend>Extras</legend>
 <label><input type="checkbox" id="voice"> It can speak</label>
 <label><input type="checkbox" id="talk"> “Talk to a person”</label>
@@ -100,8 +112,9 @@ pre{margin-block:0;background:var(--code);border-radius:16px;padding:18px;font:1
 <div class="chat"><div class="top" id="mytop">Your shop</div><div class="log"><div id="mine"></div><div class="m">Hello there!</div></div></div>
 </div>
 <div class="tabs" role="group" aria-label="Your website">
-<button type="button" data-kind="js" aria-pressed="true">Any website</button>
+<button type="button" data-kind="paste" aria-pressed="true">Just paste it</button>
 <button type="button" data-kind="react" aria-pressed="false">React</button>
+<button type="button" data-kind="js" aria-pressed="false">JavaScript</button>
 <button type="button" data-kind="tag" aria-pressed="false">Vue, Svelte, Angular</button>
 <button type="button" data-kind="ai" aria-pressed="false">Ask my AI to add it</button>
 </div>
@@ -165,7 +178,8 @@ const $ = (id) => document.getElementById(id);
 const names = new Intl.DisplayNames(["en"], { type: "language" });
 $("lang").append(...LANGUAGES.map((code) => new Option(names.of(code), code)).sort((a, b) => a.text.localeCompare(b.text)));
 const INSTALL = "npm install github:sentinel-governance/ai-notice";
-let kind = "js";
+const SCRIPT = '<script type="module" src="https://cdn.jsdelivr.net/gh/sentinel-governance/ai-notice@v1.0.0/tag.js"><\/script>';
+let kind = "paste";
 let mine;
 
 function chosen() {
@@ -174,6 +188,9 @@ function chosen() {
   if ($("lang").value) options.lang = $("lang").value;
   if (look === "color") options.color = $("color").value;
   else if (look !== "auto") options.look = look;
+  const size = $("form").elements.size.value;
+  if (size !== "normal") options.size = size;
+  if ($("font").value) options.font = $("font").value;
   if ($("voice").checked) options.voice = true;
   return options;
 }
@@ -184,8 +201,12 @@ function codeFor(options, talk) {
     const props = pairs.map(([key, value]) => (value === true ? ` ${key}` : ` ${key}="${value}"`)).join("") + (talk ? " onAskPerson={callMyTeam}" : "");
     return `${INSTALL}\n\nimport { AiNotice } from "oversia-ai-notice/react";\n\n// inside your chat window, above the messages\n<AiNotice inline${props} />`;
   }
-  if (kind === "tag") {
+  if (kind === "tag" || kind === "paste") {
     const attributes = pairs.map(([key, value]) => (value === true ? ` ${key}` : ` ${key}="${value}"`)).join("") + (talk ? " ask-person" : "");
+    if (kind === "paste") {
+      const button = talk ? '\n<script>\n  // change /contact to the page where people can reach you\n  document.querySelector("oversia-ai-notice").addEventListener("ask-person", () => { location.href = "/contact"; });\n<\/script>' : "";
+      return `<!-- paste this where your chat is. Nothing to install -->\n${SCRIPT}\n<oversia-ai-notice${attributes}></oversia-ai-notice>${button}`;
+    }
     return `${INSTALL}\n\nimport "oversia-ai-notice/tag";\n\n<!-- inside your chat window, above the messages -->\n<oversia-ai-notice${attributes}></oversia-ai-notice>${talk ? '\n\n// the button fires an "ask-person" event' : ""}`;
   }
   const list = ['target: "#my-chat"', ...pairs.map(([key, value]) => `${key}: ${JSON.stringify(value)}`), ...(talk ? ["onAskPerson: callMyTeam"] : [])].join(", ");

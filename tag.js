@@ -6,7 +6,7 @@ const NAME = "oversia-ai-notice";
 const Base = globalThis.HTMLElement ?? class {};
 
 class AiNoticeElement extends Base {
-  static observedAttributes = ["person", "lang", "look", "color", "position", "bottom", "watch", "voice", "review", "remind-every", "ask-person", "floating"];
+  static observedAttributes = ["person", "lang", "look", "color", "size", "font", "position", "bottom", "watch", "voice", "review", "remind-every", "ask-person", "floating"];
 
   connectedCallback() {
     this.draw();
@@ -39,6 +39,8 @@ class AiNoticeElement extends Base {
       lang: read("lang"),
       look: read("look"),
       color: read("color"),
+      size: read("size"),
+      font: read("font"),
       position: read("position"),
       bottom: read("bottom"),
       watch: this.getAttribute("watch") === "false" ? false : read("watch"),

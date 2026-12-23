@@ -7,25 +7,50 @@ export const LANGUAGES = Object.keys(TEXT);
 
 const CLOSED = "oversia-notice-closed";
 
-// One small line. The words stay at 13px with strong contrast, because the notice has to be clear and easy to notice.
-const css = (side, bottom, c) => `
+const FONTS = 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+
+// Every size keeps strong contrast and readable words, because the notice has to be clear and easy to notice.
+// Anything smaller than "small" would be hard to read, so there is no free choice of pixels.
+const SIZES = {
+  small: { font: 11, line: 16, pad: 3, icon: 14, width: 360 },
+  normal: { font: 13, line: 18, pad: 4, icon: 16, width: 420 },
+  large: { font: 16, line: 22, pad: 6, icon: 20, width: 520 },
+};
+// Scripts with detailed letters need a little more room to stay readable.
+const DETAILED = /^(ar|hi|ja|ko|th|zh)/;
+
+function sizeFor(name, lang) {
+  const size = Object.hasOwn(SIZES, name) ? SIZES[name] : SIZES.normal;
+  return size === SIZES.small && DETAILED.test(lang) ? { ...size, font: 12 } : size;
+}
+
+const css = (side, bottom, c, z) => `
 .box,.badge{background:${c.back};color:${c.text};border:1px solid ${c.edge}}
-.box{display:inline-flex;flex-wrap:wrap;align-items:center;column-gap:7px;font:600 13px/18px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-radius:14px;padding:4px 11px 4px 7px;max-width:min(100%,420px);box-sizing:border-box;vertical-align:top;animation:in .35s ease-out}
-.box[dir=rtl]{padding:4px 7px 4px 11px}
+.box{position:relative;display:inline-flex;flex-wrap:wrap;align-items:center;column-gap:7px;font:600 ${z.font}px/${z.line}px ${FONTS};border-radius:${z.line / 2 + z.pad + 1}px;padding:${z.pad}px 11px ${z.pad}px 7px;max-width:min(100%,${z.width}px);box-sizing:border-box;vertical-align:top;animation:in .35s ease-out}
+.box[dir=rtl]{padding:${z.pad}px 7px ${z.pad}px 11px}
+.main svg{width:${z.icon}px;height:${z.icon}px}
 .box svg{flex:none;animation:turn .9s .15s cubic-bezier(.3,0,.2,1)}
 .box .listen svg,.box .person{animation:none}
-.floating{position:fixed;bottom:${bottom}px;${side}:12px;z-index:2147483000;box-shadow:0 4px 16px rgba(10,11,20,.2)}
+.box.floating,.badge{position:fixed}
+.floating{bottom:${bottom}px;${side}:12px;z-index:2147483000;box-shadow:0 4px 16px rgba(10,11,20,.2)}
 .box.floating{padding-inline-end:28px}
-.review{flex-basis:100%;order:1;font-weight:400;padding-inline-start:23px}
-.listen{display:grid;place-items:center;width:24px;height:24px;margin:-3px -4px;border:0;border-radius:12px;background:none;color:inherit;cursor:pointer;padding:0}
-.main{display:inline-flex;flex-wrap:wrap;align-items:center;column-gap:7px;color:inherit;text-decoration:none;border-radius:10px}
+.box.voice{padding-inline-end:32px}
+.box.floating.voice{padding-inline-end:50px}
+.review{flex-basis:100%;order:1;font-weight:400;padding-inline-start:${z.icon + 7}px}
+.listen{position:absolute;top:${z.line / 2 + z.pad - 12}px;inset-inline-end:5px;display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:12px;background:none;color:inherit;cursor:pointer;padding:0}
+.floating .listen{inset-inline-end:25px}
+.main{display:inline-flex;align-items:center;column-gap:7px;color:inherit;text-decoration:none;border-radius:10px}
+/* In a tight space the name moves under the words. Its divider then sits in the clipped 9px, out of view. */
+.words{display:flex;flex-wrap:wrap;column-gap:7px;margin-inline-start:-9px;clip-path:inset(0 0 0 9px)}
+.box[dir=rtl] .words{clip-path:inset(0 9px 0 0)}
+.ai{padding-inline-start:9px;text-wrap:balance}
 .credit{letter-spacing:-.03em;border-inline-start:1px solid ${c.line};padding-inline-start:8px}
 .main:hover .credit{text-decoration:underline;text-underline-offset:2px}
-.row{width:0;min-width:100%;box-sizing:border-box;order:2;padding-inline-start:23px}
-.talk{min-height:24px;padding:0;border:0;background:none;color:inherit;font:600 13px/18px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.row{width:0;min-width:100%;box-sizing:border-box;order:2;padding-inline-start:${z.icon + 7}px}
+.talk{min-height:24px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.close{position:absolute;top:1px;inset-inline-end:1px;width:24px;height:24px;border:0;border-radius:12px;background:none;font:16px/1 system-ui,sans-serif;color:inherit;cursor:pointer;padding:0}
-.badge{font:700 12px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-radius:14px;min-width:34px;height:28px;padding:0 8px;cursor:pointer}
+.close{position:absolute;top:${z.line / 2 + z.pad - 12}px;inset-inline-end:1px;width:24px;height:24px;border:0;border-radius:12px;background:none;font:16px/1 system-ui,sans-serif;color:inherit;cursor:pointer;padding:0}
+.badge{font:700 ${Math.max(12, z.font - 1)}px/1 ${FONTS};border-radius:${z.line / 2 + z.pad + 1}px;min-width:34px;height:${z.line + 2 * z.pad + 2}px;padding:0 8px;cursor:pointer}
 :focus-visible{outline:2px solid currentColor;outline-offset:-3px}
 [hidden]{display:none!important}
 .remind{outline:3px solid ${c.glow || c.ring};outline-offset:2px;animation:nudge .5s ease-in-out 2}
@@ -114,7 +139,7 @@ const NOTHING = { setPerson() {}, remind() {}, speak() {}, remove() {} };
  */
 export function showAiNotice(options = {}) {
   if (typeof document === "undefined") return NOTHING;
-  const { position = "bottom-left", bottom = 16, target, review = false, look = "auto", color, watch = "auto", voice = false, remindEvery = 120, onAskPerson } = options;
+  const { position = "bottom-left", bottom = 16, target, review = false, look = "auto", color, size, font, watch = "auto", voice = false, remindEvery = 120, onAskPerson } = options;
   const lang = pickLanguage(options.lang);
   const text = TEXT[lang];
   const parent = typeof target === "string" ? document.querySelector(target) : target;
@@ -126,7 +151,7 @@ export function showAiNotice(options = {}) {
   const lift = Math.min(400, Math.max(0, Number(bottom) || 0));
   const dark = look === "dark" || (look !== "light" && pageIsDark(parent || document.body));
   const colors = color ? solid(color) : dark ? DARK : LIGHT;
-  addStyles(root, css(position === "bottom-right" ? "right" : "left", lift, colors));
+  addStyles(root, css(position === "bottom-right" ? "right" : "left", lift, colors, sizeFor(size, lang)));
 
   const box = el("div", parent ? "box" : "box floating");
   box.setAttribute("role", "note");
@@ -139,7 +164,9 @@ export function showAiNotice(options = {}) {
   link.rel = "sponsored nofollow noopener noreferrer";
   link.title = text.credit;
   const words = el("span", "ai");
-  link.append(words, el("span", "credit", "oversia"));
+  const both = el("span", "words");
+  both.append(words, el("span", "credit", "oversia"));
+  link.append(both);
   box.append(link);
   const more = el("span", "review", text.review);
   if (review) box.append(more);
@@ -161,6 +188,7 @@ export function showAiNotice(options = {}) {
     listen.innerHTML = SPEAKER;
     listen.onclick = speak;
     box.append(listen);
+    box.classList.add("voice");
   }
   const row = el("div", "row");
   if (onAskPerson) {
@@ -175,12 +203,19 @@ export function showAiNotice(options = {}) {
   live.lang = lang;
   root.append(box, live);
 
+  // The browser ignores a value that is not a real font list, and then our own font stays.
+  const setFont = (node) => {
+    if (font) node.style.fontFamily = font === "page" ? getComputedStyle(parent || document.body).fontFamily : `${font},${FONTS}`;
+  };
+  setFont(box);
+
   let badge;
   let setClosed = () => {};
   if (!parent) {
     // Closing leaves a small badge, so the information is still there while the chat is.
     badge = el("button", "badge floating");
     badge.type = "button";
+    setFont(badge);
     const close = el("button", "close", "\u00d7");
     close.type = "button";
     close.setAttribute("aria-label", text.close);
