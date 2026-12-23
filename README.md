@@ -136,7 +136,7 @@ Checked on 23 December 2026 and simplified. Rules differ by country and change, 
 
 - The legal duty sits with whoever provides the chatbot, and a notice alone does not cover every duty.
 - Want a free check of your site and a dated record? [oversia.ai/ai-notice](https://oversia.ai/ai-notice)
-- Does your AI also buy, sign or send things? [Oversia](https://oversia.ai) makes it ask you first.
+- Does your AI also refund, book or decide? [Oversia Business](https://oversia.ai/business) makes risky actions wait for a person's yes, and keeps the record. Paid, with a 14-day free trial.
 
 ## Licence
 

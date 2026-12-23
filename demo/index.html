@@ -41,7 +41,9 @@ input[type=color]{width:52px;height:40px;padding:0;border:0;border-radius:10px;b
 h3{font-size:18px;margin:0 0 8px}
 pre{margin-block:0;background:var(--code);border-radius:16px;padding:18px;font:15px/1.7 ui-monospace,Menlo,monospace;overflow-x:auto}
 .end{background:#0a0b14;color:#fff}.end ul{list-style:none;padding:0;margin-top:20px}.end li{border-top:1px solid #343a63}.end li a{display:block;padding:18px 0;color:#d5d8f5;text-decoration:none}.end li b{display:block;color:#fff;font-size:20px;font-weight:600}.end li b::after{content:" \2192";color:#12c98a}.end li a:hover b{text-decoration:underline}
-.visit{display:inline-block;margin-top:20px;background:#fff;color:#0a0b14;font-weight:600;text-decoration:none;padding:12px 20px;border-radius:14px}
+.end>p{font-size:19px}.end .price{margin-top:20px}.price b{font-size:44px;letter-spacing:-.03em}.end h3{margin:56px auto 8px;font-size:22px}.site{display:inline-block;margin-top:28px;color:#fff}
+.visit{display:inline-block;margin:16px 8px 0 0;background:#fff;color:#0a0b14;font-weight:600;text-decoration:none;padding:12px 20px;border-radius:14px}
+.quiet{background:none;color:#fff;box-shadow:inset 0 0 0 2px #6069b5}
 :focus-visible{outline:3px solid #12c98a;outline-offset:3px}
 @media(max-width:640px){.pair,.maker,.brands{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -122,13 +124,17 @@ pre{margin-block:0;background:var(--code);border-radius:16px;padding:18px;font:1
 <div><button class="try" id="copy" type="button">Copy</button></div>
 </section>
 <section class="end">
-<h2>More for developers</h2>
+<h2>Does your AI also refund, book or decide?</h2>
+<p>Oversia Business makes risky actions wait for a person's yes, and keeps the record.</p>
+<p class="price"><b>€19</b> a month. First 14 days free, no card.</p>
+<div><a class="visit" href="https://oversia.ai/signup?utm_source=ai-notice&utm_medium=referral&utm_campaign=ai_notice_demo">Start free trial</a> <a class="visit quiet" href="https://oversia.ai/business?utm_source=ai-notice&utm_medium=referral&utm_campaign=ai_notice_demo">See how it works</a></div>
+<h3>Useful for developers</h3>
 <ul>
 <li><a href="https://oversia.ai/check"><b>Am I ready for the AI Act?</b> Five questions, one minute, no sign-up</a></li>
 <li><a href="https://oversia.ai/ai-act"><b>Which rules apply to my kind of business?</b> Short guides in plain English</a></li>
-<li><a href="https://oversia.ai/docs"><b>Does your AI also buy, sign or send things?</b> Oversia makes it ask first. See the API</a></li>
+<li><a href="https://oversia.ai/docs"><b>Connect your own AI</b> Quick start for the Oversia API and MCP server</a></li>
 </ul>
-<div><a class="visit" href="https://oversia.ai">Visit oversia.ai</a></div>
+<div><a class="site" href="https://oversia.ai">oversia.ai</a></div>
 </section>
 <script type="module">
 import { showAiNotice, LANGUAGES } from "../index.js";
