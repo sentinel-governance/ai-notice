@@ -25,7 +25,7 @@ Chat made by someone else, so you can't get inside it? Write `<oversia-ai-notice
 These lines load the notice from jsDelivr, a free public file host. To serve it from your own site instead, install it:
 
 ```sh
-npm install github:sentinel-governance/ai-notice
+npm install oversia-ai-notice
 ```
 
 **JavaScript**

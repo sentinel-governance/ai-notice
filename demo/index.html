@@ -188,7 +188,7 @@ for (const lang of LANGUAGES) showAiNotice({ lang, target: "#wall" });
 const $ = (id) => document.getElementById(id);
 const names = new Intl.DisplayNames(["en"], { type: "language" });
 $("lang").append(...LANGUAGES.map((code) => new Option(names.of(code), code)).sort((a, b) => a.text.localeCompare(b.text)));
-const INSTALL = "npm install github:sentinel-governance/ai-notice";
+const INSTALL = "npm install oversia-ai-notice";
 const SCRIPT = '<script type="module" src="https://cdn.jsdelivr.net/gh/sentinel-governance/ai-notice@v1.0.0/tag.js"><\/script>';
 let kind = "paste";
 let mine;
