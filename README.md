@@ -136,10 +136,10 @@ Checked on 23 December 2026 and simplified. Rules differ by country and change, 
 
 - The legal duty sits with whoever provides the chatbot, and a notice alone does not cover every duty.
 - Want a free check of your site and a dated record? [oversia.ai/ai-notice](https://oversia.ai/ai-notice)
-- Does your AI also refund, book or decide? [Oversia Business](https://oversia.ai/business) makes risky actions wait for a person's yes, and keeps the record. Paid, with a 14-day free trial.
+- Does your AI also refund, book or decide? [Oversia Business](https://oversia.ai/business) makes risky actions wait for a person's yes, and keeps the record. Paid, with a 14-day free trial. To build it into a product you sell, [ask us for a licence](mailto:licensing@sentinelgovernance.org).
 
 ## Licence
 
-[MIT](LICENSE), for the code in this repository. It does not cover the Oversia name and logo, or the Oversia approval service. You may show the Oversia link as it ships.
+[MIT](LICENSE), for the code in this repository. It does not cover the Oversia name and logo, or the Oversia approval service, which has its own terms and prices. You may show the Oversia link as it ships.
 
 Made by Sentinel Governance Ltd.
