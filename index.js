@@ -12,45 +12,49 @@ const FONTS = 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
 // Every size keeps strong contrast and readable words, because the notice has to be clear and easy to notice.
 // Anything smaller than "small" would be hard to read, so there is no free choice of pixels.
 const SIZES = {
-  small: { font: 11, line: 16, pad: 3, icon: 14, width: 360 },
-  normal: { font: 13, line: 18, pad: 4, icon: 16, width: 420 },
-  large: { font: 16, line: 22, pad: 6, icon: 20, width: 520 },
+  small: { font: 11, line: 16, pad: 3, icon: 14 },
+  normal: { font: 13, line: 18, pad: 4, icon: 16 },
+  large: { font: 16, line: 22, pad: 6, icon: 20 },
 };
 // Scripts with detailed letters need a little more room to stay readable.
 const DETAILED = /^(ar|hi|ja|ko|th|zh)/;
 
-function sizeFor(name, lang) {
-  const size = Object.hasOwn(SIZES, name) ? SIZES[name] : SIZES.normal;
-  return size === SIZES.small && DETAILED.test(lang) ? { ...size, font: 12 } : size;
+/** The chosen size first, then the smaller ones to try when the line doesn't fit. */
+function sizesFor(name, lang) {
+  const names = Object.keys(SIZES);
+  const chosen = Object.hasOwn(SIZES, name) ? name : "normal";
+  return names.slice(0, names.indexOf(chosen) + 1).reverse()
+    .map((each) => (each === "small" && DETAILED.test(lang) ? { ...SIZES.small, font: 12 } : SIZES[each]));
 }
 
-const css = (side, bottom, c, z) => `
+const css = (side, bottom, c) => `
 .box,.badge{background:${c.back};color:${c.text};border:1px solid ${c.edge}}
-.box{position:relative;display:inline-flex;flex-wrap:wrap;align-items:center;column-gap:7px;font:600 ${z.font}px/${z.line}px ${FONTS};border-radius:${z.line / 2 + z.pad + 1}px;padding:${z.pad}px 11px ${z.pad}px 7px;max-width:min(100%,${z.width}px);box-sizing:border-box;vertical-align:top;animation:in .35s ease-out}
-.box[dir=rtl]{padding:${z.pad}px 7px ${z.pad}px 11px}
-.main svg{width:${z.icon}px;height:${z.icon}px}
+.box{position:relative;display:inline-flex;flex-wrap:wrap;align-items:center;column-gap:7px;font:600 var(--font)/var(--line) ${FONTS};border-radius:calc(var(--line)/2 + var(--pad) + 1px);padding:var(--pad) 11px var(--pad) 7px;max-width:100%;box-sizing:border-box;vertical-align:top;animation:in .35s ease-out}
+.box[dir=rtl]{padding:var(--pad) 7px var(--pad) 11px}
+.main svg{width:var(--icon);height:var(--icon)}
 .box svg{flex:none;animation:turn .9s .15s cubic-bezier(.3,0,.2,1)}
 .box .listen svg,.box .person{animation:none}
 .box.floating,.badge{position:fixed}
 .floating{bottom:${bottom}px;${side}:12px;z-index:2147483000;box-shadow:0 4px 16px rgba(10,11,20,.2)}
-.box.floating{padding-inline-end:28px}
+.box.floating{padding-inline-end:28px;max-width:calc(100% - 24px)}
 .box.voice{padding-inline-end:32px}
 .box.floating.voice{padding-inline-end:50px}
-.review{flex-basis:100%;order:1;font-weight:400;padding-inline-start:${z.icon + 7}px}
-.listen{position:absolute;top:${z.line / 2 + z.pad - 12}px;inset-inline-end:5px;display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:12px;background:none;color:inherit;cursor:pointer;padding:0}
+.review,.row{width:0;min-width:100%;box-sizing:border-box;order:2;padding-inline-start:calc(var(--icon) + 7px)}
+.review{order:1;font-weight:400}
+.listen{position:absolute;top:calc(var(--line)/2 + var(--pad) - 12px);inset-inline-end:5px;display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:12px;background:none;color:inherit;cursor:pointer;padding:0}
 .floating .listen{inset-inline-end:25px}
-.main{display:inline-flex;align-items:center;column-gap:7px;color:inherit;text-decoration:none;border-radius:10px}
-/* In a tight space the name moves under the words. Its divider then sits in the clipped 9px, out of view. */
-.words{display:flex;flex-wrap:wrap;column-gap:7px;margin-inline-start:-9px;clip-path:inset(0 0 0 9px)}
-.box[dir=rtl] .words{clip-path:inset(0 9px 0 0)}
-.ai{padding-inline-start:9px;text-wrap:balance}
+.main{display:inline-flex;flex:none;white-space:nowrap;align-items:center;column-gap:7px;color:inherit;text-decoration:none;border-radius:10px}
+.nameless .credit{display:none}
+/* Only where one line can't fit at all, so the words are never cut off. */
+.wrap .main{flex:0 1 auto;white-space:normal}
+.words{display:flex;column-gap:7px}
+.ai{text-wrap:balance}
 .credit{letter-spacing:-.03em;border-inline-start:1px solid ${c.line};padding-inline-start:8px}
 .main:hover .credit{text-decoration:underline;text-underline-offset:2px}
-.row{width:0;min-width:100%;box-sizing:border-box;order:2;padding-inline-start:${z.icon + 7}px}
 .talk{min-height:24px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.close{position:absolute;top:${z.line / 2 + z.pad - 12}px;inset-inline-end:1px;width:24px;height:24px;border:0;border-radius:12px;background:none;font:16px/1 system-ui,sans-serif;color:inherit;cursor:pointer;padding:0}
-.badge{font:700 ${Math.max(12, z.font - 1)}px/1 ${FONTS};border-radius:${z.line / 2 + z.pad + 1}px;min-width:34px;height:${z.line + 2 * z.pad + 2}px;padding:0 8px;cursor:pointer}
+.close{position:absolute;top:calc(var(--line)/2 + var(--pad) - 12px);inset-inline-end:1px;width:24px;height:24px;border:0;border-radius:12px;background:none;font:16px/1 system-ui,sans-serif;color:inherit;cursor:pointer;padding:0}
+.badge{font:700 max(12px,var(--font) - 1px)/1 ${FONTS};border-radius:calc(var(--line)/2 + var(--pad) + 1px);min-width:34px;height:calc(var(--line) + 2*var(--pad) + 2px);padding:0 8px;cursor:pointer}
 :focus-visible{outline:2px solid currentColor;outline-offset:-3px}
 [hidden]{display:none!important}
 .remind{outline:3px solid ${c.glow || c.ring};outline-offset:2px;animation:nudge .5s ease-in-out 2}
@@ -151,7 +155,7 @@ export function showAiNotice(options = {}) {
   const lift = Math.min(400, Math.max(0, Number(bottom) || 0));
   const dark = look === "dark" || (look !== "light" && pageIsDark(parent || document.body));
   const colors = color ? solid(color) : dark ? DARK : LIGHT;
-  addStyles(root, css(position === "bottom-right" ? "right" : "left", lift, colors, sizeFor(size, lang)));
+  addStyles(root, css(position === "bottom-right" ? "right" : "left", lift, colors));
 
   const box = el("div", parent ? "box" : "box floating");
   box.setAttribute("role", "note");
@@ -225,6 +229,7 @@ export function showAiNotice(options = {}) {
     setClosed = (closed) => {
       box.hidden = closed;
       badge.hidden = !closed;
+      fit();
       try {
         if (closed) sessionStorage.setItem(CLOSED, "1");
         else sessionStorage.removeItem(CLOSED);
@@ -250,6 +255,23 @@ export function showAiNotice(options = {}) {
     badge.setAttribute("aria-label", line());
   }
   draw();
+
+  // One line, always. In a tight space the notice gets a little smaller, then keeps only the logo and the words.
+  const steps = sizesFor(size, lang).map((each) => ({ ...each, name: "" }));
+  steps.push({ ...steps.at(-1), name: "nameless" }, { ...steps.at(-1), name: "nameless wrap" });
+  function fit() {
+    if (!host.isConnected) return;
+    for (const step of steps) {
+      for (const node of [box, badge]) {
+        for (const key of ["font", "line", "pad", "icon"]) node?.style.setProperty(`--${key}`, `${step[key]}px`);
+      }
+      box.classList.toggle("nameless", step.name.includes("nameless"));
+      box.classList.toggle("wrap", step.name.includes("wrap"));
+      if (!link.offsetWidth) return; // closed, or not on screen yet
+      const { paddingLeft, paddingRight } = getComputedStyle(box);
+      if (link.offsetWidth <= box.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight) + 1) return;
+    }
+  }
 
   let timer;
   /** Opens the notice again and lights it up for a moment. */
@@ -291,12 +313,19 @@ export function showAiNotice(options = {}) {
   const repeat = minutes > 0 && setInterval(() => { if (!isPerson && !document.hidden) remind(); }, Math.max(1, minutes) * 60000);
 
   (parent || document.body).append(host);
+  fit();
+  // Checks again when the space changes, or when your page's font arrives and changes the words' width.
+  const resized = globalThis.ResizeObserver && new ResizeObserver(() => requestAnimationFrame(fit));
+  resized?.observe(host);
+  resized?.observe(link);
+  addEventListener("resize", fit);
   return {
     /** true when a person takes over the chat, false when the AI is back. */
     setPerson(value) {
       if (isPerson === !!value) return;
       isPerson = !!value;
       draw();
+      fit();
       remind();
     },
     remind,
@@ -305,6 +334,8 @@ export function showAiNotice(options = {}) {
       clearTimeout(timer);
       clearInterval(repeat);
       if (watch) document.removeEventListener("input", onInput, true);
+      resized?.disconnect();
+      removeEventListener("resize", fit);
       host.remove();
     },
   };

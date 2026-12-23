@@ -2,7 +2,7 @@
 
 Tell visitors they are chatting with an AI, in one small line that matches your site.
 
-- **Tiny.** One line, 28 pixels high, or 24 in the small size
+- **One line.** 28 pixels high, or 24 in the small size. In a tight space it gets smaller instead of wrapping
 - **Fits in.** Light, dark or your brand colour, always readable
 - **35 languages.** Follows your page's language
 - **Private.** No cookies, no dependencies, nothing loaded from our servers
@@ -112,7 +112,7 @@ showAiNotice({ target: "#my-chat", onAskPerson: () => callMyTeam() });
 | `remindEvery` | `120` | Minutes between reminders. `0` turns them off |
 | `review` | `false` | Adds "A person can review any decision." Only use it if that is true |
 
-The notice is one small line, kept clear enough to read in every size. The whole line links to Oversia, which is how we can offer it for free. Please keep it. The link opens in a new tab, tells search engines it is a credit, and does not tell us which page the visitor came from.
+The notice stays on one line, in every language, down to a space 300 pixels wide. If it needs room, the words get a little smaller, never below 11 pixels, and then the Oversia name gives way to the logo. The whole line links to Oversia, which is how we can offer it for free. Please keep it. The link opens in a new tab, tells search engines it is a credit, and does not tell us which page the visitor came from.
 
 `showAiNotice()` returns `setPerson()`, `remind()`, `speak()` and `remove()`.
 

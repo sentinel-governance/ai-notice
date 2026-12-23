@@ -9,7 +9,7 @@ export interface AiNoticeOptions {
   look?: "auto" | "light" | "dark";
   /** Your brand colour, in any CSS form. The words turn black or white, whichever is easier to read. */
   color?: string;
-  /** "small" is 24 pixels high, "normal" (the default) 28 and "large" 36, when it fits on one line. */
+  /** "small" is 24 pixels high, "normal" (the default) 28 and "large" 36. In a tight space it gets smaller, so it stays on one line. */
   size?: "small" | "normal" | "large";
   /** "page" uses your website's own font. Or name one that your page already has, such as "Georgia". */
   font?: "page" | (string & {});
