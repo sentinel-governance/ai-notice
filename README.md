@@ -1,0 +1,134 @@
+# Free AI chatbot notice
+
+Tell visitors they are chatting with an AI, in one small line that matches your site.
+
+- **Tiny.** One line, 28 pixels high
+- **Fits in.** Light, dark or your brand colour, always readable
+- **35 languages.** Follows your page's language
+- **Private.** No cookies, no dependencies, nothing loaded from our servers
+
+![Two chats side by side, without and with the notice](demo/notice.png)
+
+Since 2 August 2026, the EU AI Act says people must be told when they are chatting with an AI. This notice helps you meet that rule.
+
+## Add it
+
+```sh
+npm install github:sentinel-governance/ai-notice
+```
+
+**Any website**
+
+```js
+import { showAiNotice } from "oversia-ai-notice";
+
+showAiNotice({ target: "#my-chat" });   // sits inside your chat window
+showAiNotice();                         // or floats in the corner
+```
+
+**React and Next.js**
+
+```jsx
+import { AiNotice } from "oversia-ai-notice/react";
+
+<AiNotice inline />   // sits inside your chat window
+<AiNotice />          // or floats in the corner
+```
+
+**Vue, Svelte, Angular or plain HTML**
+
+```js
+import "oversia-ai-notice/tag";
+```
+
+```html
+<oversia-ai-notice></oversia-ai-notice>            <!-- sits where you put it -->
+<oversia-ai-notice floating></oversia-ai-notice>   <!-- or floats in the corner -->
+```
+
+Options become attributes, such as `color="#c2410c"`, `voice` or `remind-every="60"`. Add `ask-person` to show the "Talk to a person" button, which fires an `ask-person` event. Vue needs `isCustomElement: (tag) => tag === "oversia-ai-notice"`, and Angular needs `CUSTOM_ELEMENTS_SCHEMA`.
+
+**No build step?** Paste one line instead: [oversia.ai/ai-notice](https://oversia.ai/ai-notice)
+
+## Works by itself
+
+It can't know which country a visitor is in, so everyone gets the careful version. Put it inside your chat window and you don't need to set anything.
+
+- **Shows before the first message.** It appears as soon as you add it
+- **Stays.** Closing the floating notice leaves a small AI badge
+- **Notices "are you real?"** The line lights up when a visitor asks in your chat
+- **Reminds.** In long chats, it lights up again every two hours
+
+The "are you real?" check runs on the visitor's own device. Nothing is stored or sent. By itself, it only looks at text boxes near the notice, never at password, email or phone boxes. A floating notice doesn't know where your chat is, so name the text box: `watch: "#chat-input"`. It knows common ways to ask in 35 languages, not every one, so your AI should answer the question honestly too.
+
+## Three extras, your choice
+
+**A person takes over.** The line changes to "You're chatting with a person."
+
+```js
+const notice = showAiNotice({ target: "#my-chat" });
+notice.setPerson(true);   // and false when the AI is back
+```
+
+In React: `<AiNotice inline person={agentJoined} />`
+
+**It can speak.** A small speaker button reads the line aloud. It never speaks by itself.
+
+```js
+showAiNotice({ target: "#my-chat", voice: true });
+```
+
+**"Talk to a person."** A button that runs your own function. Only use it if a person can really answer.
+
+```js
+showAiNotice({ target: "#my-chat", onAskPerson: () => callMyTeam() });
+```
+
+## Options
+
+| Option | Default | What it does |
+|---|---|---|
+| `lang` | the page's language | Forces one language, such as `"de"` |
+| `look` | `"auto"` | Matches a light or dark page by itself. Or force `"light"` or `"dark"` |
+| `color` | none | Your brand colour, such as `"#c2410c"`. The words turn black or white, whichever is easier to read |
+| `position` | `"bottom-left"` | Or `"bottom-right"` |
+| `bottom` | `16` | Pixels from the bottom, to sit above a chat button |
+| `target` | none | An element or selector to put the notice inside. In React, use `inline` |
+| `person` | `false` | Starts with "You're chatting with a person." |
+| `watch` | `"auto"` | Notices "are you real?" in the chat it sits inside. Or name your chat's text box. `false` turns it off |
+| `voice` | `false` | Shows the speaker button |
+| `onAskPerson` | none | Shows the "Talk to a person" button and runs your function |
+| `remindEvery` | `120` | Minutes between reminders. `0` turns them off |
+| `review` | `false` | Adds "A person can review any decision." Only use it if that is true |
+
+The notice is one small line, kept large and clear enough to read. The whole line links to Oversia, which is how we can offer it for free. Please keep it. The link opens in a new tab, tells search engines it is a credit, and does not tell us which page the visitor came from.
+
+`showAiNotice()` returns `setPerson()`, `remind()`, `speak()` and `remove()`.
+
+When a visitor closes the floating notice, a small AI badge stays, so the information is still there. That choice is kept in `sessionStorage` until the tab closes.
+
+**Languages:** all 24 official EU languages, plus Arabic, Brazilian Portuguese, Chinese (simplified and traditional), Hindi, Indonesian, Japanese, Korean, Norwegian, Thai, Turkish, Ukrainian and Vietnamese. See a wording that could be better? [Tell us](https://github.com/sentinel-governance/ai-notice/issues).
+
+## The rules, in short
+
+| Rule | What the notice does |
+|---|---|
+| **EU AI Act, Article 50.** Tell people at the latest when the chat starts, clearly, and separately from other text | Shows one clear line in its own box. Put it inside your chat window |
+| **[EU guidelines](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:C_202606005).** One clear notice is likely to be enough in most cases. Riskier chats, such as health, money or children, are likely to need reminders | Reminds every two hours. For riskier chats, choose a shorter time with `remindEvery` |
+| **Utah.** Say it at the start and throughout | Stays. Closing it leaves a small AI badge |
+| **New York, AI companions.** Say it at the start and at least every three hours | Reminds every two hours |
+| **California AB 1609, very large companies.** Say it clearly, and offer an easy way to reach a person | Needs you: switch on `onAskPerson` |
+
+Checked on 23 December 2026 and simplified. Rules differ by country and change, so check the ones that apply to you.
+
+## Good to know
+
+- Not legal advice. The legal duty sits with whoever provides the chatbot, and a notice alone does not cover every duty.
+- Want a free check of your site and a dated record? [oversia.ai/ai-notice](https://oversia.ai/ai-notice)
+- Does your AI also buy, sign or send things? [Oversia](https://oversia.ai) makes it ask you first.
+
+## Licence
+
+[MIT](LICENSE), for the code in this repository. It does not cover the Oversia name and logo, or the Oversia approval service. You may show the Oversia link as it ships.
+
+Made by Sentinel Governance Ltd.

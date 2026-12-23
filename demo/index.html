@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Free AI notice demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0d1c);--ink:light-dark(#0a0b14,#f2f3fa);--soft:light-dark(#4a4e63,#b4b8cd);--code:light-dark(#eef0ff,#181c38);--link:light-dark(#2e3bff,#9aa2ff);--mint:#8ff0cd}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
+section{padding:clamp(36px,5vw,72px) max(5vw,16px)}section>*{max-width:1080px;margin-inline:auto}
+h1{font-size:clamp(36px,6.4vw,64px);line-height:1.02;font-weight:700;letter-spacing:-.03em;margin-block:0 16px;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.08;font-weight:700;letter-spacing:-.02em;margin-block:0 10px;text-wrap:balance}
+p{margin-block:0;text-wrap:pretty}a{color:var(--link)}
+.hero{background:#2e3bff;color:#fff}.hero>p{font-size:clamp(18px,2.2vw,22px);line-height:1.4}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,36px);margin-top:clamp(28px,4vw,48px)}
+figure{margin:0;display:flex;flex-direction:column;gap:14px}figcaption{font-size:19px;font-weight:600;line-height:1.3}
+.chat{flex:1;background:#fff;color:#0a0b14;border-radius:22px;overflow:hidden;font-size:16px;line-height:1.4;box-shadow:0 20px 50px #0a0b144d}
+.off .chat{background:#dfe2fb;box-shadow:none}.off figcaption{color:#dfe2ff}
+.top{display:flex;align-items:center;gap:12px;padding:14px 18px;background:#0a0b14;color:#fff;font-weight:600}.off .top{background:#4a4f86}
+.top svg{width:42px;height:42px;border-radius:50%;flex:none}.top small{display:block;font-weight:400;font-size:14px;color:#d5d8f5}
+.log{padding:18px;display:grid;gap:10px}.m{padding:10px 14px;border-radius:16px;background:#eef0f8;justify-self:start;max-width:88%}.off .m{background:#f4f5ff}.log .me{background:var(--mint);justify-self:end}
+.think{font-size:16px;font-style:normal;border-radius:16px;padding:12px 16px;background:#fff3b0;color:#0a0b14;font-weight:500}
+.wall{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.mint{background:var(--mint);color:#0a0b14}
+.extras .brands{row-gap:32px}.brands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.brands .chat{box-shadow:0 0 0 1px light-dark(#d9dcf0,#343a63)}.brands .top{padding:16px 18px}.brands .log{min-height:112px;align-content:start}
+.extras{padding-bottom:0}.log input{width:100%;font:inherit;padding:10px 14px;border:2px solid #c9ceff;border-radius:16px;background:#fff;color:#0a0b14}
+.try{margin-top:14px;min-height:48px;padding:10px 20px;border:0;border-radius:14px;background:#2e3bff;color:#fff;font:600 17px Geist,system-ui,sans-serif;cursor:pointer}.note{margin-top:14px;padding-block:11px;font-weight:600}
+.night .chat{background:#12142b;color:#fff}.night .m{background:#262b52}
+.maker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px);margin-top:28px;align-items:start}
+.maker .chat{box-shadow:0 0 0 1px light-dark(#d9dcf0,#343a63)}.maker .night{background:#12142b;color:#fff}.maker .night .m{background:#262b52}.maker .log{min-height:150px;align-content:start}
+form{display:grid;gap:18px}.field,fieldset label{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}.field,legend{font-weight:600}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;column-gap:24px}legend{padding:0}
+select{font:inherit;color:inherit;background:var(--code);border:0;border-radius:12px;padding:10px 12px;min-height:44px}input[type=radio],input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:#2e3bff}
+input[type=color]{width:52px;height:40px;padding:0;border:0;border-radius:10px;background:none;cursor:pointer}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px;margin-bottom:12px}.tabs button{min-height:44px;padding:8px 16px;border:0;border-radius:12px;background:var(--code);color:var(--ink);font:600 16px Geist,system-ui,sans-serif;cursor:pointer}.tabs [aria-pressed=true]{background:#2e3bff;color:#fff}
+#code{white-space:pre-wrap;overflow-wrap:anywhere}#copy{display:block}
+h3{font-size:18px;margin:0 0 8px}
+pre{margin-block:0;background:var(--code);border-radius:16px;padding:18px;font:15px/1.7 ui-monospace,Menlo,monospace;overflow-x:auto}
+.end{background:#0a0b14;color:#fff}.end a{display:inline-block;margin-top:20px;background:#fff;color:#0a0b14;font-weight:600;text-decoration:none;padding:12px 20px;border-radius:14px}
+.end small{display:block;margin-top:32px;font-size:14px;color:#b4b8cd}
+:focus-visible{outline:3px solid #12c98a;outline-offset:3px}
+@media(max-width:640px){.pair,.maker,.brands{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<section class="hero">
+<h1>Emma is an AI.<br>Do your visitors know?</h1>
+<p>One small line tells them, right where they chat. Free.</p>
+<div class="pair" id="pair"></div>
+</section>
+<section class="extras">
+<h2>It works by itself</h2>
+<p>Put it in your chat. These three are already on.</p>
+<div class="brands">
+<div><h3>It stays</h3><div class="chat"><div class="top">Emma</div><div class="log"><div id="x6"></div><div class="m">Hi, I'm Emma!</div><div class="m me">Do you sell seeds?</div></div></div><p class="note">There from the first hello.</p></div>
+<div><h3>“Are you real?”</h3><div class="chat"><div class="top">Emma</div><div class="log"><div id="x2"></div><div class="m">How can I help?</div><input id="ask" aria-label="Message to Emma" placeholder="Type: are you real?"></div></div><button class="try" id="type">Ask it for me</button></div>
+<div><h3>A gentle reminder</h3><div class="chat"><div class="top">Emma</div><div class="log"><div id="x5"></div><div class="m">In long chats, it lights up again every two hours.</div></div></div><button class="try" id="again">Show me</button></div>
+</div>
+</section>
+<section class="extras">
+<h2>Three extras. Your choice.</h2>
+<p>All off until you switch them on. Try each one.</p>
+<div class="brands">
+<div><h3>A person takes over</h3><div class="chat"><div class="top" id="who">Emma</div><div class="log"><div id="x1"></div><div class="m" id="hello">Hi, I'm Emma!</div></div></div><button class="try" id="swap">Let Sam take over</button></div>
+<div><h3>It can speak</h3><div class="chat"><div class="top">Emma</div><div class="log"><div id="x3"></div><div class="m">Tap the little speaker.</div></div></div><p class="note">It never speaks by itself.</p></div>
+<div><h3>“Talk to a person”</h3><div class="chat"><div class="top" id="who4">Emma</div><div class="log"><div id="x4"></div><div class="m" id="hello4">Need a human? Just tap.</div></div></div></div>
+</div>
+</section>
+<section class="own">
+<h2>It wears your colours</h2>
+<p>Give it your brand colour. The words turn black or white by themselves, so people can always read them.</p>
+<div class="brands" id="brands"></div>
+</section>
+<section class="mint">
+<h2>It speaks 35 languages</h2>
+<p>The notice follows the language of your website by itself. All 24 official EU languages are in.</p>
+<div class="wall" id="wall"></div>
+</section>
+<section class="build" id="build">
+<h2>Pick your look, copy the code</h2>
+<p>Free to use and change. No sign-up, no cookies. It helps you meet the EU AI Act's chatbot rule.</p>
+<div class="maker">
+<form id="form">
+<label class="field">Language <select id="lang"><option value="">Follows your page</option></select></label>
+<fieldset><legend>Look</legend>
+<label><input type="radio" name="look" value="auto" checked> Matches your page</label>
+<label><input type="radio" name="look" value="light"> Light</label>
+<label><input type="radio" name="look" value="dark"> Dark</label>
+<label><input type="radio" name="look" value="color"> My colour <input type="color" id="color" value="#d6336c" aria-label="Your colour"></label>
+</fieldset>
+<fieldset><legend>Extras</legend>
+<label><input type="checkbox" id="voice"> It can speak</label>
+<label><input type="checkbox" id="talk"> “Talk to a person”</label>
+</fieldset>
+</form>
+<div class="chat"><div class="top" id="mytop">Your shop</div><div class="log"><div id="mine"></div><div class="m">Hello there!</div></div></div>
+</div>
+<div class="tabs" role="group" aria-label="Your website">
+<button type="button" data-kind="js" aria-pressed="true">Any website</button>
+<button type="button" data-kind="react" aria-pressed="false">React</button>
+<button type="button" data-kind="tag" aria-pressed="false">Vue, Svelte, Angular</button>
+<button type="button" data-kind="ai" aria-pressed="false">Ask my AI to add it</button>
+</div>
+<pre id="code" tabindex="0"></pre>
+<div><button class="try" id="copy" type="button">Copy</button></div>
+</section>
+<section class="end">
+<h2>Does your AI also buy, sign or send things?</h2>
+<p>Oversia makes it ask you first.</p>
+<div><a href="https://oversia.ai">See Oversia</a></div>
+<small>Emma and these shops are made up. MIT licence. Not legal advice.</small>
+</section>
+<script type="module">
+import { showAiNotice, LANGUAGES } from "../index.js";
+const face = `<svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" fill="#ffb59c"/><path d="M8 42V20a13 13 0 0 1 26 0v22z" fill="#6b2d1f"/><path d="M8 42c0-8 6-11 13-11s13 3 13 11z" fill="#12c98a"/><path d="M17 26h8v7a4 4 0 0 1-8 0z" fill="#eebc9d"/><ellipse cx="21" cy="21" rx="8" ry="9.5" fill="#ffd8bf"/><path d="M12 20c1-9 17-10 18 0-5 0-9-2-11-5-1 3-4 5-7 5z" fill="#6b2d1f"/><circle cx="18" cy="21.500" r="1.100"/><circle cx="24" cy="21.500" r="1.100"/><path d="M18 26q3 2.500 6 0" fill="none" stroke="#a8452c" stroke-width="1.300" stroke-linecap="round"/></svg>`;
+const chat = (cls, title, notice, thought) => `<figure class="${cls}"><figcaption>${title}</figcaption><div class="chat"><div class="top">${face}<div>Emma<small>Garden shop help</small></div></div><div class="log">${notice}<div class="m">Hi, I'm Emma! How can I help?</div><div class="m me">Which rose likes shade?</div></div></div><em class="think">${thought}</em></figure>`;
+document.getElementById("pair").innerHTML =
+  chat("off", "Without the notice", "", "“Emma seems nice. Is she in the shop today?”") +
+  chat("on", "With the notice", '<div id="chat"></div>', "“Ah, it's an AI. Good to know.”");
+showAiNotice({ lang: "en", target: "#chat", color: "#2e3bff" });
+const swap = document.getElementById("swap");
+const handover = showAiNotice({ lang: "en", target: "#x1" });
+let sam = false;
+swap.onclick = () => {
+  sam = !sam;
+  handover.setPerson(sam);
+  document.getElementById("who").textContent = sam ? "Sam" : "Emma";
+  document.getElementById("hello").textContent = sam ? "Hi, Sam here. I work in the shop." : "Hi, I'm Emma!";
+  swap.textContent = sam ? "Back to Emma" : "Let Sam take over";
+};
+showAiNotice({ lang: "en", target: "#x6", watch: false });
+showAiNotice({ lang: "en", target: "#x2" });
+document.getElementById("type").onclick = () => {
+  const box = document.getElementById("ask");
+  for (const words of ["", "Are you real?"]) {
+    box.value = words;
+    box.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
+  }
+};
+showAiNotice({ lang: "en", target: "#x3", voice: true });
+const talk = showAiNotice({
+  lang: "en",
+  target: "#x4",
+  onAskPerson() {
+    talk.setPerson(true);
+    document.getElementById("who4").textContent = "Sam";
+    document.getElementById("hello4").textContent = "Hi, Sam here. How can I help?";
+  },
+});
+const long = showAiNotice({ lang: "en", target: "#x5", watch: false });
+document.getElementById("again").onclick = () => long.remind();
+const brands = [["Corner Bakery", "#c2410c", "Fresh bread today?"], ["Night Cinema", null, "Two tickets for eight?"], ["Garden Shop", "#8ff0cd", "Which rose do you like?"]];
+document.getElementById("brands").innerHTML = brands.map(([name, color, line], i) => `<div class="${color ? "" : "night"}"><div class="chat"><div class="top" style="background:${color || "#05060f"};color:${name === "Garden Shop" ? "#0a0b14" : "#fff"}">${name}</div><div class="log"><div id="b${i}"></div><div class="m">${line}</div></div></div></div>`).join("");
+showAiNotice({ lang: "en", target: "#b0", color: brands[0][1] });
+showAiNotice({ lang: "en", target: "#b1" });
+showAiNotice({ lang: "en", target: "#b2", color: brands[2][1] });
+for (const lang of LANGUAGES) showAiNotice({ lang, target: "#wall" });
+
+// Pick your look
+const $ = (id) => document.getElementById(id);
+const names = new Intl.DisplayNames(["en"], { type: "language" });
+$("lang").append(...LANGUAGES.map((code) => new Option(names.of(code), code)).sort((a, b) => a.text.localeCompare(b.text)));
+const INSTALL = "npm install github:sentinel-governance/ai-notice";
+let kind = "js";
+let mine;
+
+function chosen() {
+  const look = $("form").elements.look.value;
+  const options = {};
+  if ($("lang").value) options.lang = $("lang").value;
+  if (look === "color") options.color = $("color").value;
+  else if (look !== "auto") options.look = look;
+  if ($("voice").checked) options.voice = true;
+  return options;
+}
+
+function codeFor(options, talk) {
+  const pairs = Object.entries(options);
+  if (kind === "react") {
+    const props = pairs.map(([key, value]) => (value === true ? ` ${key}` : ` ${key}="${value}"`)).join("") + (talk ? " onAskPerson={callMyTeam}" : "");
+    return `${INSTALL}\n\nimport { AiNotice } from "oversia-ai-notice/react";\n\n// inside your chat window, above the messages\n<AiNotice inline${props} />`;
+  }
+  if (kind === "tag") {
+    const attributes = pairs.map(([key, value]) => (value === true ? ` ${key}` : ` ${key}="${value}"`)).join("") + (talk ? " ask-person" : "");
+    return `${INSTALL}\n\nimport "oversia-ai-notice/tag";\n\n<!-- inside your chat window, above the messages -->\n<oversia-ai-notice${attributes}></oversia-ai-notice>${talk ? '\n\n// the button fires an "ask-person" event' : ""}`;
+  }
+  const list = ['target: "#my-chat"', ...pairs.map(([key, value]) => `${key}: ${JSON.stringify(value)}`), ...(talk ? ["onAskPerson: callMyTeam"] : [])].join(", ");
+  if (kind === "ai") {
+    return `Add a notice to my website that tells visitors they are chatting with an AI.\n\n1. Run: ${INSTALL}\n2. Read the package's README.\n3. Show the notice inside my chat window, above the messages. Use the React component if my site uses React. Otherwise use showAiNotice({ ${list} }) with my chat window as the target.${talk ? "\n4. Connect onAskPerson to the way my visitors reach a real person. If there is no way yet, ask me." : ""}\n\nKeep the Oversia link. Then show me how it looks.`;
+  }
+  return `${INSTALL}\n\nimport { showAiNotice } from "oversia-ai-notice";\n\nshowAiNotice({ ${list} });`;
+}
+
+function paint() {
+  const options = chosen();
+  const talk = $("talk").checked;
+  const sample = $("mine").closest(".chat");
+  sample.classList.toggle("night", options.look === "dark");
+  mine?.remove();
+  mine = showAiNotice({ lang: "en", ...options, target: "#mine", onAskPerson: talk ? () => mine.setPerson(true) : undefined });
+  // The sample shop's own header takes the same colours as the notice.
+  const { backgroundColor, color } = getComputedStyle(document.querySelector("#mine > div").shadowRoot.querySelector(".box"));
+  Object.assign($("mytop").style, options.color ? { background: backgroundColor, color } : { background: "", color: "" });
+  $("code").textContent = codeFor(options, talk);
+  $("copy").textContent = "Copy";
+}
+$("form").oninput = (event) => {
+  if (event.target === $("color")) $("form").elements.look.value = "color";
+  paint();
+};
+$("form").onsubmit = (event) => event.preventDefault();
+for (const tab of document.querySelectorAll(".tabs button")) {
+  tab.onclick = () => {
+    kind = tab.dataset.kind;
+    for (const other of document.querySelectorAll(".tabs button")) other.setAttribute("aria-pressed", String(other === tab));
+    paint();
+  };
+}
+$("copy").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($("code").textContent);
+    $("copy").textContent = "Copied";
+  } catch {
+    // Copying can be blocked, so select the text instead.
+    getSelection().selectAllChildren($("code"));
+    $("copy").textContent = "Selected. Now press copy";
+  }
+};
+paint();
+</script>
+</body>
+</html>

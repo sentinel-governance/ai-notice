@@ -1,0 +1,23 @@
+{
+  "name": "oversia-ai-notice",
+  "version": "1.0.0",
+  "description": "A free notice that tells website visitors they are chatting with an AI. 35 languages, no dependencies, React component included.",
+  "keywords": ["ai-act", "eu-ai-act", "article-50", "ai-disclosure", "ai-notice", "chatbot", "transparency", "react", "vue", "svelte", "angular", "web-component", "i18n"],
+  "homepage": "https://github.com/sentinel-governance/ai-notice#readme",
+  "bugs": "https://github.com/sentinel-governance/ai-notice/issues",
+  "repository": { "type": "git", "url": "git+https://github.com/sentinel-governance/ai-notice.git" },
+  "license": "MIT",
+  "author": "Sentinel Governance Ltd (https://oversia.ai)",
+  "type": "module",
+  "sideEffects": ["./tag.js"],
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./index.js" },
+    "./react": { "types": "./react.d.ts", "default": "./react.js" },
+    "./tag": { "types": "./tag.d.ts", "default": "./tag.js" }
+  },
+  "types": "./index.d.ts",
+  "files": ["index.js", "index.d.ts", "react.js", "react.d.ts", "tag.js", "tag.d.ts", "asks.js", "text.js"],
+  "peerDependencies": { "react": ">=17" },
+  "peerDependenciesMeta": { "react": { "optional": true } },
+  "scripts": { "test": "node --test" }
+}
