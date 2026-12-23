@@ -45,6 +45,12 @@ pre{margin-block:0;background:var(--code);border-radius:16px;padding:18px;font:1
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,180px));gap:8px}
 .plans a{border:1px solid #343a63;border-radius:10px;padding:8px 10px;color:#fff;text-decoration:none;line-height:1.3}.plans a:hover{border-color:#12c98a}
 .plans b,.plans span,.plans small{display:block;font-size:13px}.plans span{font-weight:600;color:#8ff0ce}.plans small{color:#d5d8f5}
+.rules ol{list-style:none;padding:0;margin-top:28px}.rules li{display:grid;grid-template-columns:190px minmax(0,1fr);gap:8px 24px;padding:18px 0;border-top:1px solid light-dark(#dfe1ee,#2c315c)}
+.rules time{font-size:18px;font-weight:700;color:var(--link)}.rules h3{margin:0 0 4px}.rules .ok,.rules .you{display:block;font-weight:600;margin-top:6px}
+.rules .ok::before,.rules .you::before{content:"\2713";display:inline-grid;place-items:center;width:20px;height:20px;margin-inline-end:8px;border-radius:50%;background:#8ff0cd;color:#0a0b14;font-size:13px}.rules .you::before{content:"+";background:#fff3b0}
+.rules code{font-size:.9em;background:var(--code);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
+.jump{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.jump a{padding:11px 20px;border-radius:14px;background:#fff;color:#2e3bff;font-weight:600;text-decoration:none}.jump a+a{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+@media(max-width:640px){.rules li{grid-template-columns:minmax(0,1fr)}}
 .brand{position:relative;overflow:hidden;display:flex;align-items:center;gap:clamp(12px,2.4vw,28px);background:#2e3bff;color:#fff;text-decoration:none;padding:clamp(32px,5vw,64px) max(5vw,16px,calc(50vw - 540px))}
 .brand svg{width:clamp(56px,9vw,112px);flex:none;transition:transform .6s}.brand:hover svg{transform:rotate(360deg)}
 .brand b{display:block;font-size:clamp(40px,8.4vw,104px);line-height:1;letter-spacing:-.05em;font-weight:700}.brand i{font-style:normal;color:#8ff0cd}
@@ -59,6 +65,7 @@ pre{margin-block:0;background:var(--code);border-radius:16px;padding:18px;font:1
 <section class="hero">
 <h1>Emma is an AI.<br>Do your visitors know?</h1>
 <p>One small line tells them, right where they chat. Free.</p>
+<div class="jump"><a href="#build">Get the code</a><a href="#rules">See the new rules</a></div>
 <div class="pair" id="pair"></div>
 </section>
 <section class="extras">
@@ -129,6 +136,19 @@ pre{margin-block:0;background:var(--code);border-radius:16px;padding:18px;font:1
 </div>
 <pre id="code" tabindex="0"></pre>
 <div><button class="try" id="copy" type="button">Copy</button></div>
+</section>
+<section class="rules" id="rules">
+<h2>New rules are coming.<br>Here’s what to add.</h2>
+<p>For most website chats, the standard notice is all you add. These need a little more.</p>
+<ol>
+<li><time datetime="2026-08-02">Now</time><div><h3>EU: say it’s an AI</h3><p>Every chatbot, from the first message. <b class="ok">The notice does this</b></p></div></li>
+<li><time datetime="2026-12-02">Now</time><div><h3>EU: your AI makes pictures, sound, video or text?</h3><p>The AI tool must mark them as AI-made, in a way computers can read. <b class="you">Ask the maker of your AI</b></p></div></li>
+<li><time datetime="2027-01-01">1 January 2027</time><div><h3>California: very large companies</h3><p>Over $500 million in sales? Customers must be able to reach a person. <b class="you">Add <code>ask-person</code></b></p></div></li>
+<li><time datetime="2027-01-01">1 January 2027</time><div><h3>AI friends and companions</h3><p>Washington, Oregon, Colorado, Connecticut and Rhode Island. They need regular reminders, already on. Used by under-18s? Remind them every hour. You also need a plan for users who mention self-harm. <b class="you">Add <code>remind-every="60"</code></b></p></div></li>
+<li><time datetime="2027-07-01">1 July 2027</time><div><h3>Four more US states</h3><p>Georgia, Idaho, Iowa and Nebraska bring in similar rules for general and companion chat. <b class="ok">Same settings as above</b></p></div></li>
+<li><time datetime="2027-12-02">2 December 2027</time><div><h3>EU: AI that helps decide about people</h3><p>Such as hiring or credit. A person must be able to check and stop it. <b class="you">A notice is not enough</b> <a href="https://oversia.ai/business?utm_source=ai-notice&utm_medium=referral&utm_campaign=ai_notice_demo">See how Oversia does it</a></p></div></li>
+</ol>
+<p class="note">Simplified, and checked on 23 December 2026. Rules change, so check the ones for your country. <a href="https://oversia.ai/check?utm_source=ai-notice&utm_medium=referral&utm_campaign=ai_notice_demo">Check yours in a minute</a></p>
 </section>
 <section class="end">
 <h2>Useful for developers</h2>

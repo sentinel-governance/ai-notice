@@ -128,7 +128,20 @@ When a visitor closes the floating notice, a small AI badge stays, so the inform
 | **[EU guidelines](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:C_202606005).** One clear notice is likely to be enough in most cases. Riskier chats, such as health, money or children, are likely to need reminders | Reminds every two hours. For riskier chats, choose a shorter time with `remindEvery` |
 | **Utah.** Say it at the start and throughout | Stays. Closing it leaves a small AI badge |
 | **New York, AI companions.** Say it at the start and at least every three hours | Reminds every two hours |
-| **California AB 1609, very large companies.** Say it clearly, and offer an easy way to reach a person | Needs you: switch on `onAskPerson` |
+
+### What's coming, and what to add
+
+For most website chats, the standard notice is all you add. Ordinary customer service chats are mostly left out of the new US state laws. These cases need more:
+
+| From | Who | What to add |
+|---|---|---|
+| **Now** | EU: your AI makes pictures, sound, video or text | The AI tool must mark them as AI-made, in a way computers can read. Ask the maker of your AI |
+| **1 January 2027** | [California AB 1609](https://media.orrick.com/Media%20Library/public/files/ailawcenter/2026/09/20250ab1609_91.pdf): customer service chatbots of companies with more than $500 million in yearly sales | A way to reach a person: `onAskPerson`, or `ask-person` in HTML. In business hours, connect them within 15 minutes or offer a set time within one business day |
+| **1 January 2027** | AI friends and companions in [Washington](https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/House/2225-S.SL.htm), Oregon, [Colorado](https://leg.colorado.gov/bills/HB26-1263), Connecticut and Rhode Island | Reminders every three hours are already on. For under-18s, use `remindEvery: 60`. You also need a plan for users who mention self-harm |
+| **1 July 2027** | General and companion chat in Georgia, Idaho, [Iowa](https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/SF2417.html) and Nebraska | The same settings |
+| **2 December 2027** | [EU](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL_202601744): high-risk AI, such as AI that helps decide on hiring or credit | A notice is not enough. A person must be able to check and stop the AI |
+
+**Hear about updates:** on GitHub, choose **Watch**, then **Custom**, then **Releases**. The copy-and-paste code stays on the version you chose, so change the number in it to update.
 
 Checked on 23 December 2026 and simplified. Rules differ by country and change, so check the ones that apply to you.
 
