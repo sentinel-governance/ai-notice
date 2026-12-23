@@ -87,7 +87,7 @@ In React: `<AiNotice inline person={agentJoined} />`
 showAiNotice({ target: "#my-chat", voice: true });
 ```
 
-**"Talk to a person."** A button that runs your own function. Only use it if a person can really answer.
+**"Talk to a person."** A button that runs your own function. It sits on the same line where there is room, and just below where there isn't. Only use it if a person can really answer.
 
 ```js
 showAiNotice({ target: "#my-chat", onAskPerson: () => callMyTeam() });
