@@ -137,13 +137,15 @@ For most website chats, the standard notice is all you add. Ordinary customer se
 |---|---|---|
 | **Now** | EU: your AI makes pictures, sound, video or text | The AI tool must mark them as AI-made, in a way computers can read. Ask the maker of your AI |
 | **1 January 2027** | [California AB 1609](https://media.orrick.com/Media%20Library/public/files/ailawcenter/2026/09/20250ab1609_91.pdf): customer service chatbots of companies with more than $500 million in yearly sales | A way to reach a person: `onAskPerson`, or `ask-person` in HTML. In business hours, connect them within 15 minutes or offer a set time within one business day |
-| **1 January 2027** | AI friends and companions in [Washington](https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/House/2225-S.SL.htm), Oregon, [Colorado](https://leg.colorado.gov/bills/HB26-1263), Connecticut and Rhode Island | Reminders every three hours are already on. For under-18s, use `remindEvery: 60`. You also need a plan for users who mention self-harm |
+| **1 January 2027** | AI friends and companions in [Washington](https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/House/2225-S.SL.htm), [Oregon](https://olis.oregonlegislature.gov/liz/2026R1/Downloads/MeasureDocument/SB1546/Enrolled), [Colorado](https://leg.colorado.gov/bills/HB26-1263), [Connecticut](https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00015-R00SB-00005-PA.PDF) and [Rhode Island](https://webserver.rilegislature.gov/BillText26/SenateText26/S2195A.htm). In Colorado, general chat too | Reminders every three hours are already on. For under-18s, use `remindEvery: 60`. You also need a plan for users who mention self-harm |
+| **1 January 2027** | [New York](https://www.nysenate.gov/legislation/bills/2025/S9051): AI chats that under-18s could use. Chats that can only do customer service are left out | A notice is not enough. Some features, such as acting like a friend or remembering personal details, need an age check first |
 | **1 July 2027** | General and companion chat in Georgia, Idaho, [Iowa](https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/SF2417.html) and Nebraska | The same settings |
+| **1 July 2027** | [California SB 1119](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB1119): AI companions that children use | A notice is not enough. You need a written risk check and child safety settings |
 | **2 December 2027** | [EU](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL_202601744): high-risk AI, such as AI that helps decide on hiring or credit | A notice is not enough. A person must be able to check and stop the AI |
 
 **Hear about updates:** on GitHub, choose **Watch**, then **Custom**, then **Releases**. The copy-and-paste code stays on the version you chose, so change the number in it to update.
 
-Checked on 23 December 2026 and simplified. Rules differ by country and change, so check the ones that apply to you.
+Checked on 29 December 2026 and simplified. Rules differ by country and change, so check the ones that apply to you.
 
 ## Good to know
 
