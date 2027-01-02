@@ -1,6 +1,6 @@
 {
   "name": "oversia-ai-notice",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A free notice that tells website visitors they are chatting with an AI. 35 languages, no dependencies, React component included.",
   "keywords": ["ai-act", "eu-ai-act", "article-50", "ai-disclosure", "ai-notice", "chatbot", "transparency", "react", "vue", "svelte", "angular", "web-component", "i18n"],
   "homepage": "https://github.com/sentinel-governance/ai-notice#readme",
